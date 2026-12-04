@@ -1,0 +1,19 @@
+.card {
+  min-width: 0;
+  padding: var(--space-3) 12px;
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.label {
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.value {
+  margin: var(--space-1) 0 0;
+  color: var(--navy);
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

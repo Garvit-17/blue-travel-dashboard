@@ -1,0 +1,41 @@
+.box {
+  padding: var(--space-4) var(--space-3);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  text-align: center;
+}
+
+.error {
+  border-color: #e3a3a3;
+  border-style: solid;
+  background: #fdf1f1;
+}
+
+.title {
+  color: var(--navy);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.text {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.action {
+  margin-top: var(--space-2);
+  min-height: 40px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: 8px;
+  background: var(--blue);
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: var(--navy);
+}

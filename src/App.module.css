@@ -1,0 +1,21 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.content {
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+/* Tablet and mobile: sidebar becomes a top bar */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .content {
+    padding: var(--space-3);
+  }
+}

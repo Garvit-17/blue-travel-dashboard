@@ -1,0 +1,118 @@
+.scroller {
+  max-height: min(28rem, 60vh);
+  overflow: auto;
+  border-top: 1px solid var(--line);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.thead th {
+  position: sticky;
+  top: 0;
+  padding: var(--space-2) var(--space-2) var(--space-2) 4px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  color: var(--navy);
+  font-size: 13px;
+  text-align: left;
+}
+
+.cell {
+  padding: var(--space-2) var(--space-2) var(--space-2) 4px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.booking {
+  font-weight: 700;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.row:hover .cell {
+  background: #f7f9fc;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Mobile: stacked rows */
+@media (max-width: 599px) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      'booking destination .'
+      'date    date        status'
+      'amount  amount      amount';
+    align-items: center;
+    gap: 4px var(--space-1);
+    padding: var(--space-2) 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row:hover .cell {
+    background: none;
+  }
+
+  .cell {
+    padding: 0;
+    border: 0;
+  }
+
+  .booking {
+    grid-area: booking;
+    font-size: 16px;
+  }
+
+  .destination {
+    grid-area: destination;
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .destination::before {
+    content: '\2022\00a0';
+  }
+
+  .date {
+    grid-area: date;
+    color: var(--muted);
+  }
+
+  .status {
+    grid-area: status;
+    justify-self: end;
+  }
+
+  .amount {
+    grid-area: amount;
+    font-weight: 700;
+    font-size: 16px;
+  }
+}
